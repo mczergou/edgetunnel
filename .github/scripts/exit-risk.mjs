@@ -3,24 +3,25 @@ import { isIP } from "node:net";
 import { createHash } from "node:crypto";
 
 export const EXIT_POLICY = {
+  id: "balanced-exit-risk-v2",
   provider: "proxycheck.io v3",
-  maximum_risk: 25,
+  maximum_risk: 40,
   rejected_flags: [
     "proxy",
     "vpn",
     "tor",
-    "hosting",
     "compromised",
     "scraper",
     "anonymous",
   ],
-  accepted_network_types: ["Residential", "Business", "Wireless"],
+  observed_flags: ["proxy", "vpn", "tor", "hosting", "compromised", "scraper", "anonymous"],
+  accepted_network_types: ["Residential", "Business", "Wireless", "Hosting"],
   maximum_cache_age_hours: 6,
   anonymous_daily_query_budget: 80,
   keyed_daily_query_budget: 900,
   missing_data: "exclude",
   stability:
-    "Both target services must report the same country and each service must keep its own IP across two fresh connections",
+    "Both target services must remain in one country and ASN across two samples; IP rotation is allowed only when every observed exit passes the risk policy",
 };
 
 export const fingerprint = (ip) =>
@@ -31,9 +32,9 @@ export function evaluateRiskRecord(record) {
   const detections = record?.detections;
   if (!detections || typeof detections !== "object")
     return { passed: false, reasons: ["missing_detections"] };
-  for (const flag of EXIT_POLICY.rejected_flags) {
+  for (const flag of EXIT_POLICY.observed_flags) {
     if (typeof detections[flag] !== "boolean") reasons.push(`unknown_${flag}`);
-    else if (detections[flag]) reasons.push(`flag_${flag}`);
+    else if (detections[flag] && EXIT_POLICY.rejected_flags.includes(flag)) reasons.push(`flag_${flag}`);
   }
   if (
     !Number.isFinite(detections.risk) ||
@@ -42,9 +43,9 @@ export function evaluateRiskRecord(record) {
   )
     reasons.push("invalid_risk_score");
   else if (detections.risk > EXIT_POLICY.maximum_risk)
-    reasons.push("risk_above_25");
+    reasons.push("risk_above_40");
   if (!EXIT_POLICY.accepted_network_types.includes(record.network?.type))
-    reasons.push("hosting_or_unknown_network");
+    reasons.push("unknown_network_type");
   if (
     !record.network?.asn ||
     !/^[A-Z]{2}$/.test(record.location?.country_code || "")
@@ -69,7 +70,7 @@ export function evaluateRiskRecord(record) {
     reasons,
     risk_score: Number.isFinite(detections.risk) ? detections.risk : null,
     flags: Object.fromEntries(
-      EXIT_POLICY.rejected_flags.map((flag) => [
+      EXIT_POLICY.observed_flags.map((flag) => [
         flag,
         detections[flag] ?? null,
       ]),
@@ -139,6 +140,7 @@ export async function collectTargetExits(fetch, dispatcher) {
 
 export function evaluateExitStability(rounds) {
   const reasons = [];
+  const rotatedServices = [];
   if (rounds.length !== 2)
     return { passed: false, reasons: ["two_exit_samples_required"] };
   const observations = [];
@@ -150,12 +152,21 @@ export function evaluateExitStability(rounds) {
       reasons.push(`${service}_exit_unknown`);
     else {
       if (samples[0].ip !== samples[1].ip)
-        reasons.push(`${service}_exit_changed`);
+        rotatedServices.push(service);
       observations.push(...samples);
     }
   }
   if (new Set(observations.map((sample) => sample.country)).size !== 1)
     reasons.push("exit_country_mismatch");
+  return { passed: reasons.length === 0, reasons, rotated_services: rotatedServices };
+}
+
+export function evaluateExitRiskConsistency(checks) {
+  const reasons = [];
+  if (checks.length !== 4) reasons.push("four_target_exit_risk_checks_required");
+  if (checks.some((check) => !check.passed || !check.country_matches_target_trace)) reasons.push("one_or_more_exits_rejected");
+  if (checks.some((check) => !check.asn) || new Set(checks.map((check) => check.asn)).size !== 1) reasons.push("exit_asn_unknown_or_changed");
+  if (checks.some((check) => !check.country) || new Set(checks.map((check) => check.country)).size !== 1) reasons.push("exit_country_unknown_or_changed");
   return { passed: reasons.length === 0, reasons };
 }
 
@@ -191,6 +202,7 @@ export async function createRiskLookup({
     const existing = cache.entries[key];
     if (
       existing &&
+      existing.policy_id === EXIT_POLICY.id &&
       now() - new Date(existing.checked_at).getTime() <
         EXIT_POLICY.maximum_cache_age_hours * 3600000
     )
@@ -219,6 +231,7 @@ export async function createRiskLookup({
         };
       const result = {
         ...evaluateRiskRecord(body[ip]),
+        policy_id: EXIT_POLICY.id,
         checked_at: new Date(now()).toISOString(),
         ip_fingerprint: key.slice(0, 12),
       };
