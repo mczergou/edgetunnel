@@ -9,6 +9,8 @@ on:
     paths:
       - .github/workflows/gpt-codex-screen.yml
       - .github/scripts/screen-gpt-codex.mjs
+      - .github/scripts/exit-risk.mjs
+      - .github/scripts/exit-risk.test.mjs
 
 permissions:
   contents: write
@@ -34,6 +36,9 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/gpt-screen-runtime" --no-save --package-lock=false --ignore-scripts yaml@2.7.1 undici@7.30.2
           echo "GPT_RUNTIME_DIR=$RUNNER_TEMP/gpt-screen-runtime" >> "$GITHUB_ENV"
 
+      - name: Verify strict exit risk classification
+        run: node --test .github/scripts/exit-risk.test.mjs
+
       - name: Download and verify the pinned proxy checker
         shell: bash
         run: |
@@ -51,6 +56,7 @@ jobs:
         id: screen
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PROXYCHECK_API_KEY: ${{ secrets.PROXYCHECK_API_KEY }}
         run: node .github/scripts/screen-gpt-codex.mjs
 
       - name: Publish qualified membership without deploying Pages
@@ -87,6 +93,9 @@ jobs:
           }
           NODE
           git add config/clash-trinet.ini config/gpt-codex-status.json
+          if [ -f config/gpt-exit-risk-cache.json ]; then
+            git add config/gpt-exit-risk-cache.json
+          fi
           if git diff --cached --quiet; then
             echo "Qualified membership is unchanged."
             exit 0
