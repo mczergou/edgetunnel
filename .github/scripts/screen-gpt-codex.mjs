@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { spawn, spawnSync } from "node:child_process";
-import { EXIT_POLICY, collectTargetExits, evaluateExitStability, createRiskLookup, publicScreeningResult } from "./exit-risk.mjs";
+import { EXIT_POLICY, collectTargetExits, evaluateExitStability, evaluateExitRiskConsistency, createRiskLookup, publicScreeningResult } from "./exit-risk.mjs";
 
 const runtime = process.env.GPT_RUNTIME_DIR;
 if (!runtime)
@@ -287,7 +287,7 @@ async function checkNodes(proxies, listeners) {
         const stability = connectivityPassed ? evaluateExitStability(rounds) : { passed: false, reasons: ["connectivity_not_passed"] };
         const riskChecks = [];
         if (stability.passed) {
-          const samples = Object.values(rounds[0].exits);
+          const samples = rounds.flatMap((round) => Object.values(round.exits));
           for (const sample of samples) {
             const risk = await riskLookup.lookup(sample.ip);
             const countryMatches = risk.country === sample.country;
@@ -296,8 +296,9 @@ async function checkNodes(proxies, listeners) {
               reasons: countryMatches ? risk.reasons : [...risk.reasons, "risk_country_disagrees_with_target_trace"] });
           }
         }
-        const qualified = connectivityPassed && stability.passed && riskChecks.length === 2 && riskChecks.every((risk) => risk.passed);
-        results[index] = publicScreeningResult({ name: proxies[index].name, qualified, connectivity_passed: connectivityPassed, exit_stability: stability, exit_risk: riskChecks, rounds });
+        const consistency = evaluateExitRiskConsistency(riskChecks);
+        const qualified = connectivityPassed && stability.passed && consistency.passed;
+        results[index] = publicScreeningResult({ name: proxies[index].name, qualified, connectivity_passed: connectivityPassed, exit_stability: stability, exit_consistency: consistency, exit_risk: riskChecks, rounds });
         console.log(JSON.stringify({ node: proxies[index].name, connectivity_passed: connectivityPassed, low_risk_exit: qualified }));
       } finally {
         await dispatcher.close();
@@ -339,8 +340,8 @@ async function writeSelection(results, failure = null) {
     scope:
       "Network reachability and third-party exit-IP risk screening, not OpenAI internal reputation or authenticated usage; the client network can differ from the runner",
     criteria:
-      "Two connectivity passes, stable target-observed exits and country, ProxyCheck risk <=25, no positive anonymity/hosting/compromised/scraper flags, no known attacks; missing data excluded",
-    qualification_policy: "connectivity-and-exit-risk-v1",
+      "Two connectivity passes, same exit country and ASN, every sampled exit has ProxyCheck risk <=40 and no known anonymity/compromised/scraper/attack flags; hosting and IP rotation are allowed; missing data excluded",
+    qualification_policy: "connectivity-and-exit-risk-v2-balanced",
     exit_policy: EXIT_POLICY,
     risk_lookup: riskLookup?.summary() ?? null,
     connectivity_passed_count: results.filter((result) => result.connectivity_passed).length,
@@ -362,7 +363,7 @@ async function writeSelection(results, failure = null) {
   if (process.env.GITHUB_STEP_SUMMARY)
     await fs.appendFile(
       process.env.GITHUB_STEP_SUMMARY,
-      `## GPT / Codex 可用性与出口风险筛选\n\n检测 ${results.length} 个节点，连通性通过 ${results.filter((result) => result.connectivity_passed).length} 个，同时通过出口风险筛选 ${qualified.length} 个。${qualified.length ? "仅同时通过节点进入专用分组。" : "分组仅保留 REJECT，不回退到其他节点。"}\n\n检测位置为 GitHub runner。出口由 ChatGPT/OpenAI 域名报告，ProxyCheck 风险需不高于 25 且无已知代理/VPN/Tor/机房等标记；未知或查询失败均排除。第三方结果不代表 OpenAI 内部信誉，不验证账号权限或实际生成请求。${failure ? "检测任务失败，已清空合格列表。" : ""}\n`,
+      `## GPT / Codex 可用性与出口风险筛选\n\n检测 ${results.length} 个节点，连通性通过 ${results.filter((result) => result.connectivity_passed).length} 个，同时通过出口风险筛选 ${qualified.length} 个。${qualified.length ? "仅同时通过节点进入专用分组。" : "分组仅保留 REJECT，不回退到其他节点。"}\n\n检测位置为 GitHub runner。出口由 ChatGPT/OpenAI 域名报告，ProxyCheck 风险需不高于 40 且无已知代理/VPN/Tor/入侵或滥用标记。允许机房出口，以及同国家、同 ASN 且每个样本均合格的 IP 轮换；未知或查询失败均排除。第三方结果不代表 OpenAI 内部信誉，不验证账号权限或实际生成请求。${failure ? "检测任务失败，已清空合格列表。" : ""}\n`,
     );
 }
 
