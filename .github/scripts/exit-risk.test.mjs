@@ -6,6 +6,7 @@ import path from "node:path";
 import {
   evaluateRiskRecord,
   evaluateExitStability,
+  evaluateExitRiskConsistency,
   createRiskLookup,
   collectTargetExits,
   publicScreeningResult,
@@ -40,7 +41,6 @@ test("complete low-risk fixture passes; every positive detection excludes it", (
     "proxy",
     "vpn",
     "tor",
-    "hosting",
     "compromised",
     "scraper",
     "anonymous",
@@ -57,7 +57,7 @@ test("missing fields and unknown network data never pass", () => {
     delete record.detections[field];
     assert.equal(evaluateRiskRecord(record).passed, false, field);
   }
-  for (const type of [null, undefined, "Hosting", "Unknown"]) {
+  for (const type of [null, undefined, "Unknown"]) {
     const record = clean();
     record.network.type = type;
     assert.equal(evaluateRiskRecord(record).passed, false);
@@ -70,13 +70,13 @@ test("missing fields and unknown network data never pass", () => {
 });
 
 test("risk threshold, known operators and attacks are enforced independently", () => {
-  for (const risk of [26, 100, -1, "0", null, NaN]) {
+  for (const risk of [41, 100, -1, "0", null, NaN]) {
     const record = clean();
     record.detections.risk = risk;
     assert.equal(evaluateRiskRecord(record).passed, false);
   }
   const threshold = clean();
-  threshold.detections.risk = 25;
+  threshold.detections.risk = 40;
   assert.equal(evaluateRiskRecord(threshold).passed, true);
   const operator = clean();
   operator.operator = { name: "Proxy fixture" };
@@ -88,7 +88,7 @@ test("risk threshold, known operators and attacks are enforced independently", (
   }
 });
 
-test("both target exits must be observable, stable and in one country", () => {
+test("both target exits must be observable and in one country; rotation is checked separately", () => {
   const exit = (ip, country = "US") => ({ observed: true, ip, country });
   const rounds = [0, 1].map(() => ({
     exits: { gpt: exit("198.51.100.1"), openai_api: exit("198.51.100.2") },
@@ -97,13 +97,88 @@ test("both target exits must be observable, stable and in one country", () => {
   assert.equal(evaluateExitStability(rounds.slice(0, 1)).passed, false);
   const changed = structuredClone(rounds);
   changed[1].exits.gpt.ip = "198.51.100.3";
-  assert.equal(evaluateExitStability(changed).passed, false);
+  assert.equal(evaluateExitStability(changed).passed, true);
+  assert.deepEqual(evaluateExitStability(changed).rotated_services, ["gpt"]);
   const country = structuredClone(rounds);
   country[1].exits.openai_api.country = "JP";
   assert.equal(evaluateExitStability(country).passed, false);
   const missing = structuredClone(rounds);
   missing[0].exits.gpt = { observed: false };
   assert.equal(evaluateExitStability(missing).passed, false);
+});
+
+test("low-risk hosting is accepted while high risk and known VPNs are excluded", () => {
+  const hosting = clean();
+  hosting.network.type = "Hosting";
+  hosting.detections.hosting = true;
+  hosting.detections.risk = 33;
+  assert.equal(evaluateRiskRecord(hosting).passed, true);
+  hosting.detections.risk = 41;
+  assert.equal(evaluateRiskRecord(hosting).passed, false);
+  hosting.detections.risk = 33;
+  hosting.detections.vpn = true;
+  assert.equal(evaluateRiskRecord(hosting).passed, false);
+});
+
+test("every sample must pass, and ASN and country must remain consistent", () => {
+  const checks = Array.from({ length: 4 }, () => ({
+    ...evaluateRiskRecord(clean()),
+    country_matches_target_trace: true,
+  }));
+  assert.equal(evaluateExitRiskConsistency(checks).passed, true);
+  assert.equal(evaluateExitRiskConsistency(checks.slice(0, 3)).passed, false);
+  const asn = structuredClone(checks);
+  asn[3].asn = "AS64501";
+  assert.equal(evaluateExitRiskConsistency(asn).passed, false);
+  const country = structuredClone(checks);
+  country[3].country = "JP";
+  assert.equal(evaluateExitRiskConsistency(country).passed, false);
+  const rejected = structuredClone(checks);
+  rejected[3].passed = false;
+  assert.equal(evaluateExitRiskConsistency(rejected).passed, false);
+  const mismatch = structuredClone(checks);
+  mismatch[3].country_matches_target_trace = false;
+  assert.equal(evaluateExitRiskConsistency(mismatch).passed, false);
+});
+
+test("policy changes invalidate cached verdicts without resetting the daily budget", async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "exit-risk-policy-"));
+  const file = path.join(dir, "cache.json");
+  const ip = "198.51.100.13";
+  const day = new Date().toISOString().slice(0, 10);
+  try {
+    await fs.writeFile(
+      file,
+      JSON.stringify({
+        version: 1,
+        entries: {
+          [fingerprint(ip)]: {
+            policy_id: "old-policy",
+            checked_at: new Date().toISOString(),
+            passed: false,
+          },
+        },
+        budgets: { [day]: 5 },
+      }),
+    );
+    let calls = 0;
+    const lookup = await createRiskLookup({
+      cachePath: file,
+      fetch: async () => {
+        calls++;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ status: "ok", [ip]: clean() }),
+        };
+      },
+    });
+    assert.equal((await lookup.lookup(ip)).passed, true);
+    assert.equal(calls, 1);
+    assert.equal(lookup.summary().queries_used_today, 6);
+  } finally {
+    await fs.unlink(file).catch(() => {});
+  }
 });
 
 test("trace collection uses the target services and rejects invalid responses", async () => {
