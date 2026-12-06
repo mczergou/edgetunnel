@@ -1,5 +1,4 @@
-import { connect as cloudflareConnect } from 'cloudflare:sockets';
-const Version = '2026-11-24 19:46:56';
+﻿const Version = '2026-11-24 19:46:56';
 let config_JSON, 缓存SOCKS5白名单 = null, 调试日志打印 = false;
 let SOCKS5白名单 = ['*tapecontent.net', '*cloudatacdn.com', '*loadshare.org', '*cdn-centaurus.com', 'scholar.google.com'];
 const Pages静态页面 = 'https://edt-pages.github.io', EDT_版本号 = Number(String(Version).replace(/\D+/g, ''));
@@ -3336,10 +3335,8 @@ async function httpsConnect(targetHost, targetPort, initialData, TCP连接, pars
 function 创建请求TCP连接器(request) {
 	const 请求对象 = /** @type {any} */ (request);
 	const fetcher = 请求对象?.fetcher;
-	const tcpConnect = fetcher && typeof fetcher.connect === 'function'
-		? fetcher.connect.bind(fetcher)
-		: cloudflareConnect;
-	return (options, init) => init === undefined ? tcpConnect(options) : tcpConnect(options, init);
+	if (!fetcher || typeof fetcher.connect !== 'function') throw new Error('request.fetcher.connect unavailable');
+	return (options, init) => init === undefined ? fetcher.connect(options) : fetcher.connect(options, init);
 }
 ////////////////////////////////////////////TLSClient by: @Alexandre_Kojeve////////////////////////////////////////////////
 const TLS_VERSION_10 = 769, TLS_VERSION_12 = 771, TLS_VERSION_13 = 772;
