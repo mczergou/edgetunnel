@@ -1,0 +1,49 @@
+name: Deploy edgetunnel to existing Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - _worker.js
+      - .github/workflows/edgetunnel-pages-deploy.yml
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Upstream Sync]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edgetunnel-shangwnag-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Prepare Pages bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _worker.js
+          mkdir -p pages-dist
+          cp _worker.js pages-dist/_worker.js
+
+      - name: Deploy to existing shangwnag project
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 0d7c29f76809ff9f6ab75a5add2e434b
+          wranglerVersion: "4.171.0"
+          command: pages deploy pages-dist --project-name=shangwnag --branch=main
+
