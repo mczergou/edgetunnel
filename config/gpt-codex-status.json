@@ -1,100 +1,114 @@
 {
-  "checked_at": "2026-12-06T09:38:09.276Z",
-  "run_id": "47634131194",
+  "checked_at": "2026-12-06T10:15:47.422Z",
+  "run_id": "47637450201",
   "source": "GitHub Actions Ubuntu runner",
-  "scope": "Network reachability only, not authenticated ChatGPT/Codex use or inference; the client network can differ from the test runner",
-  "criteria": "Two consecutive passes for GPT and Codex JSON authentication endpoints plus the ChatGPT website, without detected region rejection or challenge",
-  "qualified_nodes": [
-    "三网优选域名",
-    "CF 联通优选 [联通]",
-    "CF 联通优选 [联通] 2",
-    "CF 联通优选 [联通] 3",
-    "CF 联通优选 [联通] 4",
-    "CF 移动优选 [移动]",
-    "CF 移动优选 [移动] 2",
-    "CF 移动优选 [移动] 3",
-    "CF 移动优选 [移动] 4",
-    "CF 移动优选 [移动] 5",
-    "CF 移动优选 [移动] 6",
-    "CF 移动优选 [移动] 7",
-    "CF 移动优选 [移动] 8",
-    "CF 电信优选 [电信]",
-    "CF 电信优选 [电信] 2",
-    "CF 电信优选 [电信] 4",
-    "CF 电信优选 [电信] 5",
-    "CF 电信优选 [电信] 6"
-  ],
+  "scope": "Network reachability and third-party exit-IP risk screening, not OpenAI internal reputation or authenticated usage; the client network can differ from the runner",
+  "criteria": "Two connectivity passes, stable target-observed exits and country, ProxyCheck risk <=25, no positive anonymity/hosting/compromised/scraper flags, no known attacks; missing data excluded",
+  "qualification_policy": "connectivity-and-exit-risk-v1",
+  "exit_policy": {
+    "provider": "proxycheck.io v3",
+    "maximum_risk": 25,
+    "rejected_flags": [
+      "proxy",
+      "vpn",
+      "tor",
+      "hosting",
+      "compromised",
+      "scraper",
+      "anonymous"
+    ],
+    "accepted_network_types": [
+      "Residential",
+      "Business",
+      "Wireless"
+    ],
+    "maximum_cache_age_hours": 6,
+    "anonymous_daily_query_budget": 80,
+    "keyed_daily_query_budget": 900,
+    "missing_data": "exclude",
+    "stability": "Both target services must report the same country and each service must keep its own IP across two fresh connections"
+  },
+  "risk_lookup": {
+    "provider": "proxycheck.io v3",
+    "budget_day": "2026-12-06",
+    "queries_used_today": 2,
+    "daily_query_budget": 80,
+    "unknown_exits_are_excluded": true
+  },
+  "connectivity_passed_count": 18,
+  "qualified_nodes": [],
   "total_tested": 19,
   "failure": null,
   "authenticated_usage_verified": false,
   "results": [
     {
       "name": "三网优选域名",
-      "qualified": true,
-      "rounds": [
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
         {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 223,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
           },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 140,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 192,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
         },
         {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 58,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
           },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 83,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 185,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
         }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通]",
-      "qualified": true,
+      ],
       "rounds": [
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 152,
+            "latency_ms": 1396,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -102,7 +116,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 135,
+            "latency_ms": 350,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -110,17 +124,31 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 155,
+            "latency_ms": 540,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         },
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 88,
+            "latency_ms": 373,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -128,7 +156,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 80,
+            "latency_ms": 136,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -136,661 +164,45 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 212,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通] 2",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 164,
+            "latency_ms": 533,
             "region_rejected": false,
             "challenge": false,
             "passed": true
           },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 176,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 199,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 100,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 69,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 202,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通] 3",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 140,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 180,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 341,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 58,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 89,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 210,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通] 4",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 138,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 151,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 176,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 67,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 86,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 320,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动]",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 158,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 201,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 280,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 88,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 76,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 182,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 2",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 153,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 146,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 178,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 66,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 74,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 183,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 3",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 150,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 143,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 220,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 80,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 67,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 212,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 4",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 137,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 150,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 180,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 64,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 84,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 183,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 5",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 197,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 150,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 200,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 77,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 54,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 208,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 6",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 172,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 137,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 180,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 64,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 81,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 214,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 7",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 178,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 318,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 237,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 65,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 86,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 153,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 8",
-      "qualified": true,
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 154,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 278,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 179,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 58,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 73,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 175,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         }
       ]
     },
     {
       "name": "CF 电信优选 [电信]",
-      "qualified": true,
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
       "rounds": [
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 193,
+            "latency_ms": 1394,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -798,7 +210,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 162,
+            "latency_ms": 367,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -806,17 +218,31 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 195,
+            "latency_ms": 536,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         },
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 82,
+            "latency_ms": 313,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -824,7 +250,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 134,
+            "latency_ms": 128,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -832,23 +258,45 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 245,
+            "latency_ms": 416,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         }
       ]
     },
     {
       "name": "CF 电信优选 [电信] 2",
-      "qualified": true,
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
       "rounds": [
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 126,
+            "latency_ms": 1370,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -856,7 +304,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 171,
+            "latency_ms": 510,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -864,17 +312,31 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 180,
+            "latency_ms": 400,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         },
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 61,
+            "latency_ms": 357,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -882,7 +344,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 87,
+            "latency_ms": 133,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -890,10 +352,24 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 198,
+            "latency_ms": 457,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         }
       ]
@@ -901,36 +377,104 @@
     {
       "name": "CF 电信优选 [电信] 3",
       "qualified": false,
+      "connectivity_passed": false,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "connectivity_not_passed"
+        ]
+      },
+      "exit_risk": [],
       "rounds": [
         {
           "gpt": {
             "status": null,
-            "latency_ms": 4149,
+            "latency_ms": 3230,
             "error": "ECONNRESET",
             "passed": false
           },
           "codex": {
             "status": null,
-            "latency_ms": 2988,
+            "latency_ms": 2691,
             "error": "ECONNRESET",
             "passed": false
           },
           "website": {
             "passed": false,
             "skipped": "API connectivity did not pass"
-          }
+          },
+          "exits": null
         }
       ]
     },
     {
       "name": "CF 电信优选 [电信] 4",
-      "qualified": true,
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
       "rounds": [
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 214,
+            "latency_ms": 344,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -938,7 +482,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 228,
+            "latency_ms": 371,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -946,17 +490,31 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 204,
+            "latency_ms": 410,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         },
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 83,
+            "latency_ms": 342,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -964,7 +522,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 77,
+            "latency_ms": 138,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -972,23 +530,45 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 195,
+            "latency_ms": 506,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         }
       ]
     },
     {
       "name": "CF 电信优选 [电信] 5",
-      "qualified": true,
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
       "rounds": [
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 163,
+            "latency_ms": 355,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -996,7 +576,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 144,
+            "latency_ms": 319,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1004,17 +584,31 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 187,
+            "latency_ms": 469,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         },
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 64,
+            "latency_ms": 342,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1022,7 +616,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 80,
+            "latency_ms": 128,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1030,23 +624,96 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 188,
+            "latency_ms": 463,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         }
       ]
     },
     {
       "name": "CF 电信优选 [电信] 6",
-      "qualified": true,
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:36.279Z",
+          "ip_fingerprint": "aea4e80d4c08",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:36.279Z",
+          "ip_fingerprint": "aea4e80d4c08",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
       "rounds": [
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 139,
+            "latency_ms": 353,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1054,7 +721,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 164,
+            "latency_ms": 389,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1062,17 +729,31 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 184,
+            "latency_ms": 469,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         },
         {
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 87,
+            "latency_ms": 336,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1080,7 +761,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 65,
+            "latency_ms": 192,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1088,10 +769,1358 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 199,
+            "latency_ms": 498,
             "region_rejected": false,
             "challenge": false,
             "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 联通优选 [联通]",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 318,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 354,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 398,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 324,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 119,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 406,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 联通优选 [联通] 2",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 301,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 347,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 557,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 351,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 141,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 416,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 联通优选 [联通] 3",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "gpt_exit_changed",
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 343,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 341,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 450,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 354,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 128,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 518,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 联通优选 [联通] 4",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "gpt_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 373,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 447,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 437,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 309,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 184,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 482,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动]",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "gpt_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 322,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 329,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 448,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 346,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 120,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 454,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 2",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 388,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 356,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 425,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 337,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 137,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 664,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 3",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 359,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 352,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 399,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 351,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 118,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 455,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 4",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 342,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 371,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 403,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 341,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 161,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 461,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 5",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "gpt_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 335,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 317,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 440,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 317,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 122,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 432,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 6",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "gpt_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 350,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 396,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 407,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 322,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 159,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 453,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 7",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": false,
+          "reasons": [
+            "flag_hosting",
+            "risk_above_25",
+            "hosting_or_unknown_network"
+          ],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "checked_at": "2026-12-06T10:15:30.771Z",
+          "ip_fingerprint": "79e214a54673",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 295,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 320,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 407,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 331,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 133,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 418,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 8",
+      "qualified": false,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": false,
+        "reasons": [
+          "gpt_exit_changed",
+          "openai_api_exit_changed"
+        ]
+      },
+      "exit_risk": [],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 359,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 334,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 465,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 325,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 137,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 454,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "79e214a54673",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aea4e80d4c08",
+              "country": "US",
+              "target": "api.openai.com"
+            }
           }
         }
       ]
