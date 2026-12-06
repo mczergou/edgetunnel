@@ -1,16 +1,8 @@
-name: Deploy edgetunnel to existing Cloudflare Pages
+name: Manual deploy to legacy Cloudflare Pages
 
+# Automatic deployments are handled by the Git-connected shangwnag-git Pages project.
 on:
-  push:
-    branches: [main]
-    paths:
-      - _worker.js
-      - .github/workflows/edgetunnel-pages-deploy.yml
   workflow_dispatch:
-  workflow_run:
-    workflows: [Upstream Sync]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: read
