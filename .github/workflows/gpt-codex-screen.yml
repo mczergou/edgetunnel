@@ -1,0 +1,98 @@
+name: Screen GPT and Codex subscription nodes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gpt-codex-screen.yml
+      - .github/scripts/screen-gpt-codex.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gpt-codex-node-screen
+  cancel-in-progress: false
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Install isolated checker dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm install --prefix "$RUNNER_TEMP/gpt-screen-runtime" --no-save --package-lock=false --ignore-scripts yaml@2.7.1 undici@7.30.2
+          echo "GPT_RUNTIME_DIR=$RUNNER_TEMP/gpt-screen-runtime" >> "$GITHUB_ENV"
+
+      - name: Download and verify the pinned proxy checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mihomo-v1.19.33.gz"
+          curl -fLsS --retry 3 --connect-timeout 20 --max-time 180 \
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.33/mihomo-linux-amd64-compatible-v1.19.33.gz \
+            --output "$archive"
+          echo "386508bfb1c72c43b6a0eda73708ecdce82546581b0ebcb16366c53757c622b6  $archive" | sha256sum --check -
+          gzip -dc "$archive" > "$RUNNER_TEMP/mihomo-gpt-screen"
+          chmod +x "$RUNNER_TEMP/mihomo-gpt-screen"
+          echo "MIHOMO_PATH=$RUNNER_TEMP/mihomo-gpt-screen" >> "$GITHUB_ENV"
+
+      - name: Test GPT and Codex through each candidate node
+        id: screen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node .github/scripts/screen-gpt-codex.mjs
+
+      - name: Publish qualified membership without deploying Pages
+        if: always()
+        env:
+          CHECK_OUTCOME: ${{ steps.screen.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f config/clash-trinet.ini ]; then
+            echo "Subscription template is unavailable; no repository changes were made."
+            exit 1
+          fi
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs/promises';
+          if (process.env.CHECK_OUTCOME !== 'success') {
+            const file = 'config/clash-trinet.ini';
+            const group = 'custom_proxy_group=🤖 GPT / Codex`';
+            const content = await fs.readFile(file, 'utf8');
+            const lines = content.split(/\r?\n/);
+            const indexes = lines.map((line, index) => line.startsWith(group) ? index : -1).filter(index => index >= 0);
+            if (indexes.length !== 1) throw Error('Cannot safely locate the GPT/Codex group');
+            lines[indexes[0]] = group + 'select`[]REJECT';
+            await fs.writeFile(file, lines.join('\n'));
+            let report;
+            try { report = JSON.parse(await fs.readFile('config/gpt-codex-status.json', 'utf8')); } catch {}
+            if (report?.run_id !== process.env.GITHUB_RUN_ID || report?.qualified_nodes?.length) {
+              report = {checked_at:new Date().toISOString(), run_id:process.env.GITHUB_RUN_ID,
+                source:'GitHub Actions Ubuntu runner', qualified_nodes:[], total_tested:0,
+                failure:'Checker infrastructure or credential step failed; membership was cleared',
+                authenticated_usage_verified:false, results:[]};
+              await fs.writeFile('config/gpt-codex-status.json', JSON.stringify(report, null, 2) + '\n');
+            }
+          }
+          NODE
+          git add config/clash-trinet.ini config/gpt-codex-status.json
+          if git diff --cached --quiet; then
+            echo "Qualified membership is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[CF-Pages-Skip] [skip ci] update GPT and Codex qualified membership"
+          git pull --rebase origin main
+          git push origin HEAD:main
