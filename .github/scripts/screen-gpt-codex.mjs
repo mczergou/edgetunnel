@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { spawn, spawnSync } from "node:child_process";
+import { EXIT_POLICY, collectTargetExits, evaluateExitStability, createRiskLookup, publicScreeningResult } from "./exit-risk.mjs";
 
 const runtime = process.env.GPT_RUNTIME_DIR;
 if (!runtime)
@@ -26,6 +27,8 @@ const environment = new undici.EnvHttpProxyAgent();
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "gpt-node-screen-"));
 const reservations = [];
 let core;
+let riskLookup;
+const riskCachePath = process.env.GPT_RISK_CACHE_PATH || "config/gpt-exit-risk-cache.json";
 
 const md5 = (text) => createHash("md5").update(text).digest("hex");
 const hash = (text) => md5(md5(text).slice(7, 27));
@@ -262,9 +265,9 @@ async function checkNodes(proxies, listeners) {
         `http://127.0.0.1:${listeners[index].port}`,
       );
       const rounds = [];
-      let qualified = !/[\r\n`]/.test(proxies[index].name);
+      let connectivityPassed = !/[\r\n`]/.test(proxies[index].name);
       try {
-        for (let round = 0; qualified && round < 2; round++) {
+        for (let round = 0; connectivityPassed && round < 2; round++) {
           const gpt = await probe(
             dispatcher,
             "https://chatgpt.com/backend-api/models",
@@ -277,11 +280,25 @@ async function checkNodes(proxies, listeners) {
             gpt.passed && codex.passed
               ? await probe(dispatcher, "https://chatgpt.com/", true)
               : { passed: false, skipped: "API connectivity did not pass" };
-          rounds.push({ gpt, codex, website });
-          qualified = gpt.passed && codex.passed && website.passed;
+          connectivityPassed = gpt.passed && codex.passed && website.passed;
+          const exits = connectivityPassed ? await collectTargetExits(undici.fetch, dispatcher) : null;
+          rounds.push({ gpt, codex, website, exits });
         }
-        results[index] = { name: proxies[index].name, qualified, rounds };
-        console.log(JSON.stringify({ node: proxies[index].name, qualified }));
+        const stability = connectivityPassed ? evaluateExitStability(rounds) : { passed: false, reasons: ["connectivity_not_passed"] };
+        const riskChecks = [];
+        if (stability.passed) {
+          const samples = Object.values(rounds[0].exits);
+          for (const sample of samples) {
+            const risk = await riskLookup.lookup(sample.ip);
+            const countryMatches = risk.country === sample.country;
+            riskChecks.push({ ...risk, target: sample.target, country_matches_target_trace: countryMatches,
+              passed: risk.passed && countryMatches,
+              reasons: countryMatches ? risk.reasons : [...risk.reasons, "risk_country_disagrees_with_target_trace"] });
+          }
+        }
+        const qualified = connectivityPassed && stability.passed && riskChecks.length === 2 && riskChecks.every((risk) => risk.passed);
+        results[index] = publicScreeningResult({ name: proxies[index].name, qualified, connectivity_passed: connectivityPassed, exit_stability: stability, exit_risk: riskChecks, rounds });
+        console.log(JSON.stringify({ node: proxies[index].name, connectivity_passed: connectivityPassed, low_risk_exit: qualified }));
       } finally {
         await dispatcher.close();
       }
@@ -320,9 +337,13 @@ async function writeSelection(results, failure = null) {
         ? "GitHub Actions Ubuntu runner"
         : "current Windows network",
     scope:
-      "Network reachability only, not authenticated ChatGPT/Codex use or inference; the client network can differ from the test runner",
+      "Network reachability and third-party exit-IP risk screening, not OpenAI internal reputation or authenticated usage; the client network can differ from the runner",
     criteria:
-      "Two consecutive passes for GPT and Codex JSON authentication endpoints plus the ChatGPT website, without detected region rejection or challenge",
+      "Two connectivity passes, stable target-observed exits and country, ProxyCheck risk <=25, no positive anonymity/hosting/compromised/scraper flags, no known attacks; missing data excluded",
+    qualification_policy: "connectivity-and-exit-risk-v1",
+    exit_policy: EXIT_POLICY,
+    risk_lookup: riskLookup?.summary() ?? null,
+    connectivity_passed_count: results.filter((result) => result.connectivity_passed).length,
     qualified_nodes: qualified,
     total_tested: results.length,
     failure,
@@ -341,16 +362,20 @@ async function writeSelection(results, failure = null) {
   if (process.env.GITHUB_STEP_SUMMARY)
     await fs.appendFile(
       process.env.GITHUB_STEP_SUMMARY,
-      `## GPT / Codex 自动筛选\n\n检测 ${results.length} 个节点，通过 ${qualified.length} 个。${qualified.length ? "仅通过节点进入专用分组。" : "分组仅保留 REJECT，不回退到其他节点。"}\n\n检测位置为 GitHub runner，仅验证网络可达性，不验证账号权限或实际生成请求。${failure ? "检测任务失败，已清空合格列表。" : ""}\n`,
+      `## GPT / Codex 可用性与出口风险筛选\n\n检测 ${results.length} 个节点，连通性通过 ${results.filter((result) => result.connectivity_passed).length} 个，同时通过出口风险筛选 ${qualified.length} 个。${qualified.length ? "仅同时通过节点进入专用分组。" : "分组仅保留 REJECT，不回退到其他节点。"}\n\n检测位置为 GitHub runner。出口由 ChatGPT/OpenAI 域名报告，ProxyCheck 风险需不高于 25 且无已知代理/VPN/Tor/机房等标记；未知或查询失败均排除。第三方结果不代表 OpenAI 内部信誉，不验证账号权限或实际生成请求。${failure ? "检测任务失败，已清空合格列表。" : ""}\n`,
     );
 }
 
 try {
+  riskLookup = await createRiskLookup({ fetch: undici.fetch, dispatcher: environment, cachePath: riskCachePath, apiKey: process.env.PROXYCHECK_API_KEY || "" });
   const uuid = await loadSubscriptionIdentity();
   const proxies = await fetchSubscription(uuid);
   const listeners = await startCore(proxies);
-  await writeSelection(await checkNodes(proxies, listeners));
+  const results = await checkNodes(proxies, listeners);
+  await riskLookup.save();
+  await writeSelection(results);
 } catch (error) {
+  if (riskLookup) await riskLookup.save().catch(() => {});
   // Error messages are deliberately generic: never publish subscription URLs or credentials.
   const failure =
     error.message.startsWith("Cannot read source Pages") ||
