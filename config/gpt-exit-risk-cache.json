@@ -1258,7 +1258,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "IN",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-20T05:03:35.707Z",
+      "checked_at": "2026-12-20T21:38:30.063Z",
       "ip_fingerprint": "bb03ac0d13b3"
     },
     "7e8921477b28c9cb60d840026b8356bcf7b179f7c9aa0c40e7b311b0b27e4f11": {
@@ -1279,7 +1279,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-20T05:03:35.475Z",
+      "checked_at": "2026-12-20T21:38:30.282Z",
       "ip_fingerprint": "7e8921477b28"
     },
     "2d87331b3d5f16d3ff783fe8783447b3635be921e618ff8fc611640ddff9bdfb": {
@@ -1627,6 +1627,6 @@
     "2026-12-17": 34,
     "2026-12-18": 30,
     "2026-12-19": 36,
-    "2026-12-20": 19
+    "2026-12-20": 21
   }
 }
