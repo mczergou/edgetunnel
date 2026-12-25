@@ -379,48 +379,6 @@
       "checked_at": "2026-12-19T05:14:39.473Z",
       "ip_fingerprint": "16faae41ff3e"
     },
-    "88d1ca23973b200eb2db3c98d3c2e77c2bf4695f603876cfbbda2f45d54d6551": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:06.468Z",
-      "ip_fingerprint": "88d1ca23973b"
-    },
-    "6d40d243628c890604db94a785b66abbdb3c34de1176e58c3a644990a5be0c59": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:06.707Z",
-      "ip_fingerprint": "6d40d243628c"
-    },
     "330ce21fa78fb321327869a245838967312fa134a9c279ee341335cbc7b07162": {
       "passed": true,
       "reasons": [],
@@ -505,27 +463,6 @@
       "checked_at": "2026-12-24T22:57:35.045Z",
       "ip_fingerprint": "8aba00434e67"
     },
-    "ccd966d11f4527bef1df7deffa67fd3c12d158bb8c2e8cbe5017a2a35d008d52": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:06.784Z",
-      "ip_fingerprint": "ccd966d11f45"
-    },
     "83a75ce37e176758f83a4cd4baf1f2207d7ff3f6e9c8edb217c63983cbd10506": {
       "passed": true,
       "reasons": [],
@@ -547,69 +484,6 @@
       "checked_at": "2026-12-23T13:51:13.910Z",
       "ip_fingerprint": "83a75ce37e17"
     },
-    "3a1f1b411e410b63b07215f56bb548d72408de3caa30969b4801f57fb8728dcb": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:06.646Z",
-      "ip_fingerprint": "3a1f1b411e41"
-    },
-    "3b749de12e691e337c3b82455b30ff70cc1d96363f25b55a79f66a41ca78bf94": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:08.333Z",
-      "ip_fingerprint": "3b749de12e69"
-    },
-    "451d06f8c64c3cc8ef971f641b0236da01d6d4afdb74541605b12e979051fc45": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:06.410Z",
-      "ip_fingerprint": "451d06f8c64c"
-    },
     "14184d535415039dd00529a9bbbe8b6f922cf0d8302a140fadacc7959c39d7ac": {
       "passed": true,
       "reasons": [],
@@ -630,27 +504,6 @@
       "policy_id": "balanced-exit-risk-v2",
       "checked_at": "2026-12-19T17:07:20.008Z",
       "ip_fingerprint": "14184d535415"
-    },
-    "e21eed1794278faa88a7e4d7861208d891f1bd349afb592d6662ee6a33826c37": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-18T12:48:09.893Z",
-      "ip_fingerprint": "e21eed179427"
     },
     "f5508ce01766cedb99e1a286493df5c589376a729118aca88574d4823e2bab86": {
       "passed": true,
@@ -2375,7 +2228,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "HK",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-24T06:07:17.058Z",
+      "checked_at": "2026-12-25T13:49:30.028Z",
       "ip_fingerprint": "f5622fd4ea63"
     },
     "807a6f013eb7eb8bff784357a3d36d8d690b6aa98b1ded48341ad797117b35a0": {
@@ -2396,7 +2249,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-24T06:07:17.183Z",
+      "checked_at": "2026-12-25T13:49:29.906Z",
       "ip_fingerprint": "807a6f013eb7"
     },
     "810b2bf8f89673cf43bb25361bb85b4564bafc7bd507a209395514baecfa8af5": {
@@ -2429,6 +2282,6 @@
     "2026-12-22": 47,
     "2026-12-23": 20,
     "2026-12-24": 23,
-    "2026-12-25": 13
+    "2026-12-25": 15
   }
 }
