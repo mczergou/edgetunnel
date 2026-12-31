@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-30T19:34:21.316Z",
-  "run_id": "52824462249",
+  "checked_at": "2026-12-31T06:25:28.651Z",
+  "run_id": "52915456059",
   "source": "GitHub Actions Ubuntu runner",
   "scope": "Network reachability and third-party exit-IP risk screening, not OpenAI internal reputation or authenticated usage; the client network can differ from the runner",
   "criteria": "Two connectivity passes, same exit country and ASN, every sampled exit has ProxyCheck risk <=40 and no known anonymity/compromised/scraper/attack flags; hosting and IP rotation are allowed; missing data excluded",
@@ -40,17 +40,31 @@
   },
   "risk_lookup": {
     "provider": "proxycheck.io v3",
-    "budget_day": "2026-12-30",
-    "queries_used_today": 21,
+    "budget_day": "2026-12-31",
+    "queries_used_today": 19,
     "daily_query_budget": 80,
     "unknown_exits_are_excluded": true
   },
-  "connectivity_passed_count": 16,
+  "connectivity_passed_count": 18,
   "qualified_nodes": [
+    "三网优选域名",
+    "CF 联通优选 [联通]",
+    "CF 联通优选 [联通] 2",
+    "CF 联通优选 [联通] 3",
+    "CF 联通优选 [联通] 4",
+    "CF 电信优选 [电信]",
+    "CF 电信优选 [电信] 2",
+    "CF 电信优选 [电信] 4",
+    "CF 电信优选 [电信] 5",
+    "CF 电信优选 [电信] 6",
+    "CF 移动优选 [移动]",
     "CF 移动优选 [移动] 2",
+    "CF 移动优选 [移动] 3",
+    "CF 移动优选 [移动] 4",
     "CF 移动优选 [移动] 5",
+    "CF 移动优选 [移动] 6",
     "CF 移动优选 [移动] 7",
-    "CF 联通优选 [联通] 2"
+    "CF 移动优选 [移动] 8"
   ],
   "total_tested": 19,
   "failure": null,
@@ -58,7 +72,7 @@
   "results": [
     {
       "name": "三网优选域名",
-      "qualified": false,
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
@@ -69,402 +83,6 @@
         ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "api.openai.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        }
-      ],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 1291,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 488,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 531,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 434,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 156,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 624,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动]",
-      "qualified": false,
-      "connectivity_passed": true,
-      "exit_stability": {
-        "passed": true,
-        "reasons": [],
-        "rotated_services": [
-          "gpt"
-        ]
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        }
-      ],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 1214,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 2026,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 525,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 431,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 156,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 500,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 2",
-      "qualified": true,
-      "connectivity_passed": true,
-      "exit_stability": {
-        "passed": true,
-        "reasons": [],
-        "rotated_services": [
-          "gpt"
-        ]
-      },
-      "exit_consistency": {
         "passed": true,
         "reasons": []
       },
@@ -487,8 +105,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -510,8 +128,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
@@ -533,8 +151,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.799Z",
-          "ip_fingerprint": "568ebb432aeb",
+          "checked_at": "2026-12-31T06:25:07.007Z",
+          "ip_fingerprint": "2d87331b3d5f",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -556,8 +174,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -567,7 +185,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 1229,
+            "latency_ms": 712,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -575,7 +193,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 483,
+            "latency_ms": 460,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -583,7 +201,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 600,
+            "latency_ms": 515,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -591,13 +209,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "69689fe440d0",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "d3645f43040b",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -607,7 +225,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 633,
+            "latency_ms": 382,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -615,7 +233,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 177,
+            "latency_ms": 157,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -623,7 +241,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 504,
+            "latency_ms": 537,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -631,13 +249,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "568ebb432aeb",
+              "ip_fingerprint": "2d87331b3d5f",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "69689fe440d0",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -646,205 +264,8 @@
       ]
     },
     {
-      "name": "CF 移动优选 [移动] 3",
-      "qualified": false,
-      "connectivity_passed": true,
-      "exit_stability": {
-        "passed": true,
-        "reasons": [],
-        "rotated_services": [
-          "openai_api"
-        ]
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "api.openai.com",
-          "country_matches_target_trace": false
-        }
-      ],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 440,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 518,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 513,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 406,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 151,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 543,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 4",
-      "qualified": false,
+      "name": "CF 联通优选 [联通]",
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
@@ -855,11 +276,8 @@
         ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
+        "passed": true,
+        "reasons": []
       },
       "exit_risk": [
         {
@@ -880,8 +298,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.003Z",
+          "ip_fingerprint": "98c4093978ed",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -903,16 +321,14 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.038Z",
+          "ip_fingerprint": "260f62648b62",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -926,18 +342,16 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:07.007Z",
+          "ip_fingerprint": "2d87331b3d5f",
           "target": "chatgpt.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -951,12 +365,12 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
           "target": "api.openai.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         }
       ],
       "rounds": [
@@ -964,7 +378,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 363,
+            "latency_ms": 660,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -972,7 +386,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 407,
+            "latency_ms": 497,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -980,7 +394,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 774,
+            "latency_ms": 524,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -988,13 +402,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "98c4093978ed",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "260f62648b62",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -1004,7 +418,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 389,
+            "latency_ms": 396,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1012,7 +426,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 214,
+            "latency_ms": 194,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1020,7 +434,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 554,
+            "latency_ms": 592,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1028,13 +442,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "2d87331b3d5f",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "d3645f43040b",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -1043,13 +457,16 @@
       ]
     },
     {
-      "name": "CF 移动优选 [移动] 5",
+      "name": "CF 联通优选 [联通] 2",
       "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
         "reasons": [],
-        "rotated_services": []
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
       },
       "exit_consistency": {
         "passed": true,
@@ -1074,8 +491,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.007Z",
+          "ip_fingerprint": "2d87331b3d5f",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -1097,8 +514,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
@@ -1120,8 +537,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -1143,205 +560,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        }
-      ],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 380,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 452,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 487,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 436,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 164,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 548,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 6",
-      "qualified": false,
-      "connectivity_passed": true,
-      "exit_stability": {
-        "passed": true,
-        "reasons": [],
-        "rotated_services": []
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.164Z",
+          "ip_fingerprint": "bceba651ca03",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -1351,7 +571,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 510,
+            "latency_ms": 421,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1359,7 +579,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 566,
+            "latency_ms": 470,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1367,7 +587,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 749,
+            "latency_ms": 516,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1375,13 +595,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "2d87331b3d5f",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "bf7eff7ca108",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -1391,7 +611,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 422,
+            "latency_ms": 418,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1399,7 +619,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 156,
+            "latency_ms": 334,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1407,7 +627,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 567,
+            "latency_ms": 641,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1415,13 +635,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "69689fe440d0",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "bceba651ca03",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -1430,13 +650,16 @@
       ]
     },
     {
-      "name": "CF 移动优选 [移动] 7",
+      "name": "CF 联通优选 [联通] 3",
       "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
         "reasons": [],
-        "rotated_services": []
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
       },
       "exit_consistency": {
         "passed": true,
@@ -1461,8 +684,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.619Z",
+          "ip_fingerprint": "6fb1fdbccc5c",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -1484,8 +707,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.682Z",
+          "ip_fingerprint": "b30f7c5e44f0",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
@@ -1507,8 +730,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.038Z",
+          "ip_fingerprint": "260f62648b62",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -1530,205 +753,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        }
-      ],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 431,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 432,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 559,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 428,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 171,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 536,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 移动优选 [移动] 8",
-      "qualified": false,
-      "connectivity_passed": true,
-      "exit_stability": {
-        "passed": true,
-        "reasons": [],
-        "rotated_services": []
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.734Z",
+          "ip_fingerprint": "b5a74d5e5f70",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -1738,7 +764,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 432,
+            "latency_ms": 421,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1746,7 +772,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 588,
+            "latency_ms": 476,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1762,13 +788,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "6fb1fdbccc5c",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "b30f7c5e44f0",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -1778,7 +804,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 460,
+            "latency_ms": 391,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1786,7 +812,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 158,
+            "latency_ms": 197,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1794,7 +820,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 624,
+            "latency_ms": 595,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -1802,13 +828,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "260f62648b62",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "b5a74d5e5f70",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -1817,54 +843,16 @@
       ]
     },
     {
-      "name": "CF 联通优选 [联通]",
-      "qualified": false,
-      "connectivity_passed": false,
-      "exit_stability": {
-        "passed": false,
-        "reasons": [
-          "connectivity_not_passed"
-        ]
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "four_target_exit_risk_checks_required",
-          "exit_asn_unknown_or_changed",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [],
-      "rounds": [
-        {
-          "gpt": {
-            "status": null,
-            "latency_ms": 9458,
-            "error": "ECONNRESET",
-            "passed": false
-          },
-          "codex": {
-            "status": null,
-            "latency_ms": 9159,
-            "error": "ECONNRESET",
-            "passed": false
-          },
-          "website": {
-            "passed": false,
-            "skipped": "API connectivity did not pass"
-          },
-          "exits": null
-        }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通] 2",
+      "name": "CF 联通优选 [联通] 4",
       "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
         "reasons": [],
-        "rotated_services": []
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
       },
       "exit_consistency": {
         "passed": true,
@@ -1889,8 +877,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.554Z",
+          "ip_fingerprint": "9ca8920b5413",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -1912,8 +900,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
@@ -1935,8 +923,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.038Z",
+          "ip_fingerprint": "260f62648b62",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -1958,248 +946,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "api.openai.com",
-          "country_matches_target_trace": true
-        }
-      ],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 399,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 438,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 545,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        },
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 354,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 158,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "website": {
-            "status": 200,
-            "response_type": "html",
-            "latency_ms": 602,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "exits": {
-            "gpt": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "chatgpt.com"
-            },
-            "openai_api": {
-              "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
-              "country": "US",
-              "target": "api.openai.com"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通] 3",
-      "qualified": false,
-      "connectivity_passed": false,
-      "exit_stability": {
-        "passed": false,
-        "reasons": [
-          "connectivity_not_passed"
-        ]
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "four_target_exit_risk_checks_required",
-          "exit_asn_unknown_or_changed",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [],
-      "rounds": [
-        {
-          "gpt": {
-            "status": 401,
-            "response_type": "json",
-            "latency_ms": 449,
-            "region_rejected": false,
-            "challenge": false,
-            "passed": true
-          },
-          "codex": {
-            "status": null,
-            "latency_ms": 9181,
-            "error": "ECONNRESET",
-            "passed": false
-          },
-          "website": {
-            "passed": false,
-            "skipped": "API connectivity did not pass"
-          },
-          "exits": null
-        }
-      ]
-    },
-    {
-      "name": "CF 联通优选 [联通] 4",
-      "qualified": false,
-      "connectivity_passed": true,
-      "exit_stability": {
-        "passed": true,
-        "reasons": [],
-        "rotated_services": [
-          "openai_api"
-        ]
-      },
-      "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
-      },
-      "exit_risk": [
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "HK",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
-          "target": "api.openai.com",
-          "country_matches_target_trace": false
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
-          "target": "chatgpt.com",
-          "country_matches_target_trace": true
-        },
-        {
-          "passed": true,
-          "reasons": [],
-          "risk_score": 33,
-          "flags": {
-            "proxy": false,
-            "vpn": false,
-            "tor": false,
-            "hosting": true,
-            "compromised": false,
-            "scraper": false,
-            "anonymous": false
-          },
-          "network_type": "Hosting",
-          "asn": "AS13335",
-          "provider": "Cloudflare, Inc.",
-          "country": "US",
-          "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.594Z",
+          "ip_fingerprint": "d25ca254ce73",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -2209,7 +957,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 391,
+            "latency_ms": 420,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2217,7 +965,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 403,
+            "latency_ms": 479,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2225,7 +973,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 533,
+            "latency_ms": 529,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2233,13 +981,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "9ca8920b5413",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "69689fe440d0",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2249,7 +997,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 444,
+            "latency_ms": 437,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2257,7 +1005,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 151,
+            "latency_ms": 144,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2265,7 +1013,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 504,
+            "latency_ms": 604,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2273,13 +1021,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "260f62648b62",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "d25ca254ce73",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2289,21 +1037,19 @@
     },
     {
       "name": "CF 电信优选 [电信]",
-      "qualified": false,
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
         "reasons": [],
         "rotated_services": [
+          "gpt",
           "openai_api"
         ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
+        "passed": true,
+        "reasons": []
       },
       "exit_risk": [
         {
@@ -2324,16 +1070,14 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.038Z",
+          "ip_fingerprint": "260f62648b62",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2347,12 +1091,12 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:10.594Z",
+          "ip_fingerprint": "d25ca254ce73",
           "target": "api.openai.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
           "passed": true,
@@ -2372,8 +1116,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.795Z",
+          "ip_fingerprint": "ef23409a8060",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -2395,8 +1139,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -2406,7 +1150,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 422,
+            "latency_ms": 385,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2414,7 +1158,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 583,
+            "latency_ms": 539,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2422,7 +1166,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 613,
+            "latency_ms": 549,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2430,13 +1174,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "260f62648b62",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "d25ca254ce73",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2446,7 +1190,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 365,
+            "latency_ms": 552,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2454,7 +1198,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 186,
+            "latency_ms": 149,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2462,7 +1206,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 564,
+            "latency_ms": 559,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2470,13 +1214,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "ef23409a8060",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "d3645f43040b",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2486,7 +1230,7 @@
     },
     {
       "name": "CF 电信优选 [电信] 2",
-      "qualified": false,
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
@@ -2496,11 +1240,8 @@
         ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
+        "passed": true,
+        "reasons": []
       },
       "exit_risk": [
         {
@@ -2521,8 +1262,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -2544,16 +1285,14 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2567,12 +1306,12 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
           "target": "chatgpt.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
           "passed": true,
@@ -2592,8 +1331,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -2603,7 +1342,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 398,
+            "latency_ms": 384,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2611,7 +1350,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 394,
+            "latency_ms": 358,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2619,7 +1358,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 543,
+            "latency_ms": 523,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2627,13 +1366,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "69689fe440d0",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "bf7eff7ca108",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2643,7 +1382,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 456,
+            "latency_ms": 448,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2651,7 +1390,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 187,
+            "latency_ms": 141,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2659,7 +1398,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 692,
+            "latency_ms": 647,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2667,13 +1406,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "e8a6cb659439",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "bf7eff7ca108",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2704,13 +1443,13 @@
         {
           "gpt": {
             "status": null,
-            "latency_ms": 3054,
+            "latency_ms": 2552,
             "error": "ECONNRESET",
             "passed": false
           },
           "codex": {
             "status": null,
-            "latency_ms": 3952,
+            "latency_ms": 4000,
             "error": "ECONNRESET",
             "passed": false
           },
@@ -2724,25 +1463,24 @@
     },
     {
       "name": "CF 电信优选 [电信] 4",
-      "qualified": false,
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
         "reasons": [],
-        "rotated_services": []
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected"
-        ]
+        "passed": true,
+        "reasons": []
       },
       "exit_risk": [
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2756,18 +1494,16 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:14.215Z",
+          "ip_fingerprint": "aa27165dd9b9",
           "target": "chatgpt.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2781,18 +1517,16 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
           "target": "api.openai.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2806,18 +1540,16 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:10.619Z",
+          "ip_fingerprint": "6fb1fdbccc5c",
           "target": "chatgpt.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2831,12 +1563,12 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
           "target": "api.openai.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         }
       ],
       "rounds": [
@@ -2844,7 +1576,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 464,
+            "latency_ms": 426,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2852,7 +1584,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 397,
+            "latency_ms": 419,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2860,7 +1592,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 593,
+            "latency_ms": 585,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2868,13 +1600,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "aa27165dd9b9",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "e8a6cb659439",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2884,7 +1616,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 409,
+            "latency_ms": 377,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2892,7 +1624,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 139,
+            "latency_ms": 149,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2900,7 +1632,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 597,
+            "latency_ms": 606,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -2908,13 +1640,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "6fb1fdbccc5c",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "69689fe440d0",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -2924,28 +1656,24 @@
     },
     {
       "name": "CF 电信优选 [电信] 5",
-      "qualified": false,
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
         "reasons": [],
         "rotated_services": [
-          "gpt"
+          "gpt",
+          "openai_api"
         ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
+        "passed": true,
+        "reasons": []
       },
       "exit_risk": [
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -2959,12 +1687,12 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:17.512Z",
+          "ip_fingerprint": "50ea1e6930b3",
           "target": "chatgpt.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
           "passed": true,
@@ -2984,8 +1712,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:10.619Z",
+          "ip_fingerprint": "6fb1fdbccc5c",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
@@ -3007,8 +1735,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -3030,8 +1758,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:17.573Z",
+          "ip_fingerprint": "73e352bd7947",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -3041,7 +1769,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 468,
+            "latency_ms": 434,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3049,7 +1777,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 415,
+            "latency_ms": 373,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3057,7 +1785,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 615,
+            "latency_ms": 609,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3065,13 +1793,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "50ea1e6930b3",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "6fb1fdbccc5c",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -3081,7 +1809,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 381,
+            "latency_ms": 406,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3089,7 +1817,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 140,
+            "latency_ms": 161,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3097,7 +1825,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 514,
+            "latency_ms": 572,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3105,13 +1833,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "bf7eff7ca108",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "73e352bd7947",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -3121,7 +1849,7 @@
     },
     {
       "name": "CF 电信优选 [电信] 6",
-      "qualified": false,
+      "qualified": true,
       "connectivity_passed": true,
       "exit_stability": {
         "passed": true,
@@ -3131,18 +1859,13 @@
         ]
       },
       "exit_consistency": {
-        "passed": false,
-        "reasons": [
-          "one_or_more_exits_rejected",
-          "exit_country_unknown_or_changed"
-        ]
+        "passed": true,
+        "reasons": []
       },
       "exit_risk": [
         {
-          "passed": false,
-          "reasons": [
-            "risk_country_disagrees_with_target_trace"
-          ],
+          "passed": true,
+          "reasons": [],
           "risk_score": 33,
           "flags": {
             "proxy": false,
@@ -3156,12 +1879,12 @@
           "network_type": "Hosting",
           "asn": "AS13335",
           "provider": "Cloudflare, Inc.",
-          "country": "HK",
+          "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.840Z",
-          "ip_fingerprint": "f5622fd4ea63",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
           "target": "chatgpt.com",
-          "country_matches_target_trace": false
+          "country_matches_target_trace": true
         },
         {
           "passed": true,
@@ -3181,8 +1904,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.003Z",
+          "ip_fingerprint": "98c4093978ed",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         },
@@ -3204,8 +1927,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:18.220Z",
+          "ip_fingerprint": "9badb2c26485",
           "target": "chatgpt.com",
           "country_matches_target_trace": true
         },
@@ -3227,8 +1950,8 @@
           "provider": "Cloudflare, Inc.",
           "country": "US",
           "policy_id": "balanced-exit-risk-v2",
-          "checked_at": "2026-12-30T19:33:52.619Z",
-          "ip_fingerprint": "807a6f013eb7",
+          "checked_at": "2026-12-31T06:25:07.003Z",
+          "ip_fingerprint": "98c4093978ed",
           "target": "api.openai.com",
           "country_matches_target_trace": true
         }
@@ -3238,7 +1961,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 399,
+            "latency_ms": 398,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3246,7 +1969,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 403,
+            "latency_ms": 972,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3254,7 +1977,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 586,
+            "latency_ms": 491,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3262,13 +1985,13 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "f5622fd4ea63",
+              "ip_fingerprint": "d3645f43040b",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "98c4093978ed",
               "country": "US",
               "target": "api.openai.com"
             }
@@ -3278,7 +2001,7 @@
           "gpt": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 484,
+            "latency_ms": 452,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3286,7 +2009,7 @@
           "codex": {
             "status": 401,
             "response_type": "json",
-            "latency_ms": 194,
+            "latency_ms": 199,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3294,7 +2017,7 @@
           "website": {
             "status": 200,
             "response_type": "html",
-            "latency_ms": 785,
+            "latency_ms": 554,
             "region_rejected": false,
             "challenge": false,
             "passed": true
@@ -3302,13 +2025,1555 @@
           "exits": {
             "gpt": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "9badb2c26485",
               "country": "US",
               "target": "chatgpt.com"
             },
             "openai_api": {
               "observed": true,
-              "ip_fingerprint": "807a6f013eb7",
+              "ip_fingerprint": "98c4093978ed",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动]",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:14.215Z",
+          "ip_fingerprint": "aa27165dd9b9",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 431,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 356,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 589,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "d3645f43040b",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 363,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 284,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 533,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "aa27165dd9b9",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 2",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.038Z",
+          "ip_fingerprint": "260f62648b62",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 383,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 572,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 652,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 377,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 184,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 551,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "260f62648b62",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 3",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:17.573Z",
+          "ip_fingerprint": "73e352bd7947",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:10.795Z",
+          "ip_fingerprint": "ef23409a8060",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:10.594Z",
+          "ip_fingerprint": "d25ca254ce73",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 389,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 434,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 579,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "d3645f43040b",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "73e352bd7947",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 414,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 159,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 703,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "ef23409a8060",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "d25ca254ce73",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 4",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:25.074Z",
+          "ip_fingerprint": "f34dcb482a73",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 415,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 631,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 602,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "f34dcb482a73",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "bf7eff7ca108",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 384,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 161,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 697,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "bf7eff7ca108",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 5",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.004Z",
+          "ip_fingerprint": "69689fe440d0",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.038Z",
+          "ip_fingerprint": "260f62648b62",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 394,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 495,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 592,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "d3645f43040b",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 393,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 162,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 642,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "69689fe440d0",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "260f62648b62",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 6",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.007Z",
+          "ip_fingerprint": "2d87331b3d5f",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.040Z",
+          "ip_fingerprint": "d3645f43040b",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 403,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 452,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 629,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "2d87331b3d5f",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 406,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 185,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 594,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "d3645f43040b",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 7",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:10.594Z",
+          "ip_fingerprint": "d25ca254ce73",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.007Z",
+          "ip_fingerprint": "2d87331b3d5f",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:17.573Z",
+          "ip_fingerprint": "73e352bd7947",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:10.554Z",
+          "ip_fingerprint": "9ca8920b5413",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 388,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 347,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 554,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "d25ca254ce73",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "2d87331b3d5f",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 439,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 376,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 576,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "73e352bd7947",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "9ca8920b5413",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CF 移动优选 [移动] 8",
+      "qualified": true,
+      "connectivity_passed": true,
+      "exit_stability": {
+        "passed": true,
+        "reasons": [],
+        "rotated_services": [
+          "gpt",
+          "openai_api"
+        ]
+      },
+      "exit_consistency": {
+        "passed": true,
+        "reasons": []
+      },
+      "exit_risk": [
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:13.954Z",
+          "ip_fingerprint": "e8a6cb659439",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:10.682Z",
+          "ip_fingerprint": "b30f7c5e44f0",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:17.573Z",
+          "ip_fingerprint": "73e352bd7947",
+          "target": "chatgpt.com",
+          "country_matches_target_trace": true
+        },
+        {
+          "passed": true,
+          "reasons": [],
+          "risk_score": 33,
+          "flags": {
+            "proxy": false,
+            "vpn": false,
+            "tor": false,
+            "hosting": true,
+            "compromised": false,
+            "scraper": false,
+            "anonymous": false
+          },
+          "network_type": "Hosting",
+          "asn": "AS13335",
+          "provider": "Cloudflare, Inc.",
+          "country": "US",
+          "policy_id": "balanced-exit-risk-v2",
+          "checked_at": "2026-12-31T06:25:07.093Z",
+          "ip_fingerprint": "bf7eff7ca108",
+          "target": "api.openai.com",
+          "country_matches_target_trace": true
+        }
+      ],
+      "rounds": [
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 419,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 421,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 616,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "e8a6cb659439",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "b30f7c5e44f0",
+              "country": "US",
+              "target": "api.openai.com"
+            }
+          }
+        },
+        {
+          "gpt": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 385,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "codex": {
+            "status": 401,
+            "response_type": "json",
+            "latency_ms": 182,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "website": {
+            "status": 200,
+            "response_type": "html",
+            "latency_ms": 624,
+            "region_rejected": false,
+            "challenge": false,
+            "passed": true
+          },
+          "exits": {
+            "gpt": {
+              "observed": true,
+              "ip_fingerprint": "73e352bd7947",
+              "country": "US",
+              "target": "chatgpt.com"
+            },
+            "openai_api": {
+              "observed": true,
+              "ip_fingerprint": "bf7eff7ca108",
               "country": "US",
               "target": "api.openai.com"
             }
