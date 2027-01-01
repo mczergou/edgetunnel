@@ -40,29 +40,8 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:21.892Z",
+      "checked_at": "2027-01-01T06:57:47.472Z",
       "ip_fingerprint": "24f7ddb14571"
-    },
-    "8aba00434e6794f42fee96844d8dd966a87681c3b2f158ef003fdf3daf2ce7ba": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-24T22:57:35.045Z",
-      "ip_fingerprint": "8aba00434e67"
     },
     "83a75ce37e176758f83a4cd4baf1f2207d7ff3f6e9c8edb217c63983cbd10506": {
       "passed": true,
@@ -502,7 +481,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:20.944Z",
+      "checked_at": "2027-01-01T06:57:47.289Z",
       "ip_fingerprint": "34694c9e52ff"
     },
     "d1d1adca6731ccc4871b7060007621cf92c0dbff249d8115d8ec9c655ea1076b": {
@@ -523,29 +502,8 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:24.214Z",
+      "checked_at": "2027-01-01T06:57:47.469Z",
       "ip_fingerprint": "d1d1adca6731"
-    },
-    "62b5db0b47c4bf476e829419499cf29e3a8d8e552ed92a1bed60ead52809ddcc": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-24T22:57:38.250Z",
-      "ip_fingerprint": "62b5db0b47c4"
     },
     "6d98fa5bc785bdcf3bc3c1a7b7cc623f97bb9d0d03dd728e8a122f2782ab7747": {
       "passed": true,
@@ -565,7 +523,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:21.606Z",
+      "checked_at": "2027-01-01T06:57:53.827Z",
       "ip_fingerprint": "6d98fa5bc785"
     },
     "8bac3f78e8692db3776f846d435568a0c4f6b36b4224d9b00a507e015c676112": {
@@ -586,7 +544,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:24.039Z",
+      "checked_at": "2027-01-01T06:57:47.473Z",
       "ip_fingerprint": "8bac3f78e869"
     },
     "dd0828821d135bab2b3ec60b714a41c21d086b42028414ce4716be667ec001e8": {
@@ -607,7 +565,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:21.934Z",
+      "checked_at": "2027-01-01T06:57:56.231Z",
       "ip_fingerprint": "dd0828821d13"
     },
     "17a5bd48d51db5620233d6970963cc34aa8b7d81683a2406a17a4c2dcc4b4e8b": {
@@ -628,7 +586,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:30.476Z",
+      "checked_at": "2027-01-01T06:58:02.820Z",
       "ip_fingerprint": "17a5bd48d51d"
     },
     "3120b0fa106d40f98ed4db95329e74fac0ee7c2363d791b1f46059122c2c1df5": {
@@ -649,7 +607,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:24.361Z",
+      "checked_at": "2027-01-01T06:57:50.542Z",
       "ip_fingerprint": "3120b0fa106d"
     },
     "f1097374e2c64bceaf9b3aa4babeb8c40de57531dbf79dbd3b24c2a0146742be": {
@@ -670,7 +628,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-25T06:02:36.361Z",
+      "checked_at": "2027-01-01T06:57:47.646Z",
       "ip_fingerprint": "f1097374e2c6"
     },
     "25bc7b1d561475a2913734bc811edffd66a94f716bb6b285921bb298e9b8ae8e": {
@@ -691,7 +649,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:22.036Z",
+      "checked_at": "2027-01-01T06:57:47.658Z",
       "ip_fingerprint": "25bc7b1d5614"
     },
     "c11ecf0573c497a3d52a2cc67964887417c6cbded9608e2b904d3143d5b16146": {
@@ -712,7 +670,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:20.787Z",
+      "checked_at": "2027-01-01T06:57:50.785Z",
       "ip_fingerprint": "c11ecf0573c4"
     },
     "494b2a4fc3e01a808460cf912d11a214b54de6ae95afe739ddbf45b593e736d4": {
@@ -733,29 +691,8 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:27.483Z",
+      "checked_at": "2027-01-01T06:57:47.293Z",
       "ip_fingerprint": "494b2a4fc3e0"
-    },
-    "f454ca87107f5210636f118026c6bbe1deaea3317eddaba105ad5a97a25bf86d": {
-      "passed": true,
-      "reasons": [],
-      "risk_score": 33,
-      "flags": {
-        "proxy": false,
-        "vpn": false,
-        "tor": false,
-        "hosting": true,
-        "compromised": false,
-        "scraper": false,
-        "anonymous": false
-      },
-      "network_type": "Hosting",
-      "asn": "AS13335",
-      "provider": "Cloudflare, Inc.",
-      "country": "US",
-      "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-24T22:57:40.663Z",
-      "ip_fingerprint": "f454ca87107f"
     },
     "d25ca254ce736ca637bd851a4d0714b97d0e0dc838db0fb0b3b95e7676c4d9b4": {
       "passed": true,
@@ -943,7 +880,7 @@
       "provider": "Cloudflare, Inc.",
       "country": "US",
       "policy_id": "balanced-exit-risk-v2",
-      "checked_at": "2026-12-28T22:30:21.787Z",
+      "checked_at": "2027-01-01T06:57:50.966Z",
       "ip_fingerprint": "810b2bf8f896"
     },
     "d45921790cf2e951dc7b9c4e9b216d4fff5e1691f352bf283ed24597af16b931": {
@@ -1134,16 +1071,37 @@
       "policy_id": "balanced-exit-risk-v2",
       "checked_at": "2026-12-31T06:25:14.215Z",
       "ip_fingerprint": "aa27165dd9b9"
+    },
+    "5aa1c523cd4a317b30861bccd232771f0a8c56b3686230a45fdc68b8c12be9de": {
+      "passed": true,
+      "reasons": [],
+      "risk_score": 33,
+      "flags": {
+        "proxy": false,
+        "vpn": false,
+        "tor": false,
+        "hosting": true,
+        "compromised": false,
+        "scraper": false,
+        "anonymous": false
+      },
+      "network_type": "Hosting",
+      "asn": "AS13335",
+      "provider": "Cloudflare, Inc.",
+      "country": "US",
+      "policy_id": "balanced-exit-risk-v2",
+      "checked_at": "2027-01-01T06:57:47.283Z",
+      "ip_fingerprint": "5aa1c523cd4a"
     }
   },
   "budgets": {
-    "2026-12-24": 23,
     "2026-12-25": 32,
     "2026-12-26": 43,
     "2026-12-27": 39,
     "2026-12-28": 29,
     "2026-12-29": 34,
     "2026-12-30": 21,
-    "2026-12-31": 21
+    "2026-12-31": 21,
+    "2027-01-01": 14
   }
 }
